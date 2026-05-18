@@ -1,72 +1,363 @@
-# Label-free Concept Bottleneck Models
+# CBM-Based Medical Imaging Learning System
 
-This is the official repository for our paper [Label-Free Concept Bottleneck Models](https://openreview.net/forum?id=FlCg47MNvBA) published at ICLR 2023. LF-CBM is a new framework to transform any neural networks into an interpretable Concept Bottleneck Model (CBM) without the need for labeled concept data.
+Built upon **Label-Free Concept Bottleneck Models (LF-CBM)** (ICLR 2023)
 
-**Update 6/5/2023**: We have conducted a crowdsourced user study to measure the interpretability of our method, results are available in Appendix B of [our arxiv paper](https://arxiv.org/abs/2304.06129).
+---
 
-<img src=data/LF-CBM_overview.jpg alt="Overview" width=655 height=400>
+## Overview
+
+This project extends the original **Label-Free Concept Bottleneck Model (LF-CBM)** framework into the domain of:
+
+- Medical image diagnosis
+- Adaptive medical education
+- Human-centered AI learning systems
+- Cognitive load adaptation
+- Zone of Proximal Development (ZPD)
+
+The goal is to build an interpretable AI-assisted medical learning framework that dynamically adapts diagnostic learning tasks according to students’ conceptual understanding and diagnostic performance.
+
+---
+
+## Original LF-CBM
+
+This repository is built upon:
+
+> Oikarinen, T., Das, S., Nguyen, L. M., & Weng, T.-W.
+> *Label-free Concept Bottleneck Models*.
+> International Conference on Learning Representations (ICLR), 2023.
+
+Original paper:
+https://openreview.net/forum?id=FlCg47MNvBA
+
+Original LF-CBM framework transforms neural networks into interpretable Concept Bottleneck Models without requiring labeled concept annotations.
+
+---
+
+## Motivation
+
+Medical education is not one-size-fits-all.
+
+Students encounter learning tasks with different:
+
+- Cognitive difficulty
+- Pathological complexity
+- Familiarity
+- Intrinsic cognitive load
+
+This project investigates how Concept Bottleneck Models can help medical students:
+
+1. Reach and maintain the zone of actual development
+2. Progressively enter the zone of proximal development
+3. Improve diagnostic accuracy
+4. Learn medical image interpretation through interpretable concepts
+
+---
+
+## Proposed Framework
+
+The system combines:
+
+- Label-Free Concept Bottleneck Models (CBM)
+- GPT-assisted concept generation
+- Reinforcement learning
+- Adaptive curriculum learning
+- Cognitive load theory
+- Medical image diagnosis
+
+---
+
+## Pipeline
+
+### 1. Initial Concept Generation
+
+Medical images are processed through:
+
+- Image encoder
+- GPT-assisted concept generation
+- Text encoder
+- Concept filtering
+
+Example generated concepts:
+
+- Hyperintense lesion
+- Midline shift
+- Ventricular compression
+- Ischemic stroke
+- Perilesional edema
+- Cerebral anatomy
+
+---
+
+### 2. Concept Selection
+
+Submodular concept selection is used to identify the most informative and representative concepts.
+
+---
+
+### 3. Adaptive Learning Task Delivery
+
+The framework dynamically updates learning tasks according to:
+
+- Student diagnostic accuracy
+- Familiarity of concept sets
+- Learning progression
+- Cognitive difficulty
+
+---
+
+## Zone of Actual Development
+
+Students receive learning tasks with similar conceptual familiarity:
+
+```text
+F = yp
+```
+
+The objective is to stabilize diagnostic performance.
+
+---
+
+## Zone of Proximal Development
+
+Students receive tasks with reduced familiarity:
+
+```text
+F = yp − Δyp
+```
+
+This gradually increases difficulty and promotes conceptual development.
+
+---
+
+## Educational Theory Integration
+
+### Intrinsic Cognitive Load
+
+Intrinsic cognitive load depends on:
+
+- Pathological complexity
+- Detectability of abnormalities
+- Anatomical complexity
+- Medical concept difficulty
+
+### Extrinsic Cognitive Load
+
+Extrinsic factors include:
+
+- Image quality
+- Contextual clues
+- Learning time
+- Motivation
+- Instructional design
+
+---
+
+## Reinforcement Learning Component
+
+The framework incorporates reinforcement learning to:
+
+- Update learning tasks
+- Record concepts
+- Minimize uncertainty
+- Optimize student progression
+
+---
+
+## Research Questions
+
+1. How can Concept Bottleneck Models help medical students reach and maintain the zone of actual development during medical image diagnosis learning?
+
+2. How can Concept Bottleneck Models help students progressively enter and maintain the zone of proximal development?
+
+---
+
+## Repository Structure
+
+```text
+.
+├── clip/
+├── colors/
+├── glm_saga/
+├── experiments/
+├── train_cbm.py
+├── evaluate_cbm.ipynb
+├── GPT_initial_concepts.ipynb
+├── GPT_conceptset_processor.ipynb
+├── ConceptNet_conceptset.ipynb
+├── training_commands.txt
+└── README.md
+```
+
+---
 
 ## Setup
 
-1. Install Python (3.9) and PyTorch (1.13).
-2. Install dependencies by running `pip install -r requirements.txt`
-3. Download pretrained models by running  `bash download_models.sh` (they will be unpacked to `saved_models`)
-4. Download and process CUB dataset by running `bash download_cub.sh` 
-5. Download ResNet18(Places365) backbone by running `bash download_rn18_places.sh`
+### 1. Install Environment
 
-We do not provide download instructions for ImageNet data, to evaluate using your own copy of ImageNet you must set the correct path in `DATASET_ROOTS["imagenet_train"]` and `DATASET_ROOTS["imagenet_val"]` variables in `data_utils.py`.
+- Python 3.9
+- PyTorch 1.13
 
-## Running the models
+Install dependencies:
 
-### 1. Creating Concept Sets (Optional):
-A. Create initial concept set using GPT-3 - `GPT_initial_concepts.ipynb`, do this for all 3 prompt types (can be skipped if using the concept sets we have provided). NOTE: This step costs money and you will have to provide your own `openai.api_key`.
+```bash
+pip install -r requirements.txt
+```
 
-B. Process and filter the conceptset by running `GPT_conceptset_processor.ipynb` (Alternatively get ConceptNet concepts by running ConceptNet_conceptset.ipynb)
+---
 
-### 2. Train LF-CBM
+### 2. Download Models
 
-Train a concept bottleneck model on CIFAR10 by running:
+```bash
+bash download_models.sh
+```
 
-`python train_cbm.py --concept_set data/concept_sets/cifar10_filtered.txt`
+---
 
+### 3. Download Datasets
 
-### 3. Evaluate trained models
+```bash
+bash download_cub.sh
+bash download_rn18_places.sh
+```
 
-Evaluate the trained models by running `evaluate_cbm.ipynb`. This measures model accuracy, creates barplots explaining individual decisions and prints final layer weights which are the basis for creating weight visualizations.
+ImageNet paths should be configured manually in:
 
-Additional evaluations and reproductions of our model editing experiments are available in the notebooks of `experiments` directory.
+```python
+DATASET_ROOTS["imagenet_train"]
+DATASET_ROOTS["imagenet_val"]
+```
 
-## Results
+inside:
 
-High Accuracy:
+```text
+data_utils.py
+```
 
-|                   |         |          | Dataset |           |          |
-|-------------------|---------|----------|---------|-----------|----------|
-| Model             | CIFAR10 | CIFAR100 | CUB200  | Places365 | ImageNet |
-| Standard          | 88.80%  | 70.10%   | 76.70%  | 48.56%    | 76.13%   |
-| Standard (sparse) | 82.96%  | 58.34%   | **75.96%**  | 38.46%    | **74.35%**   |
-| Label-free CBM    | **86.37%** | **65.27%**   | 74.59%  | **43.71%**   | 71.98%   |
+---
 
-For commands to train Label-free CBM and Standard (sparse) models on all 5 datasets, see `training_commands.txt`.
+## Running the Models
 
-Explainable Decsisions:
+### Create Initial Concept Sets (Optional)
 
-![](data/lf_cbm_ind_decision.png)
+Generate concepts using GPT:
+
+```text
+GPT_initial_concepts.ipynb
+```
+
+Process and filter concept sets:
+
+```text
+GPT_conceptset_processor.ipynb
+```
+
+Alternatively use:
+
+```text
+ConceptNet_conceptset.ipynb
+```
+
+---
+
+### Train LF-CBM
+
+```bash
+python train_cbm.py --concept_set data/concept_sets/cifar10_filtered.txt
+```
+
+---
+
+### Evaluate Models
+
+Use:
+
+```text
+evaluate_cbm.ipynb
+```
+
+This includes:
+
+- Accuracy evaluation
+- Concept visualization
+- Decision explanation
+- Weight analysis
+
+---
+
+## Medical Education Extension
+
+This project further extends LF-CBM into:
+
+- Brain tumor diagnosis learning
+- Adaptive medical curriculum design
+- Human-AI collaborative diagnosis
+- Personalized medical learning systems
+
+---
+
+## Future Directions
+
+Potential future applications include:
+
+- Skin cancer diagnosis
+- Clinical decision support systems
+- Human-centered medical AI
+- AI-assisted residency training
+- Personalized adaptive medical education
+
+---
+
+## Important Notes
+
+Large datasets and pretrained weights are excluded from GitHub using `.gitignore`.
+
+Examples include:
+
+- ImageNet
+- Places365
+- Pretrained `.pth` models
+- Saved checkpoints
+
+---
 
 ## Sources
 
-CUB dataset: https://www.vision.caltech.edu/datasets/cub_200_2011/
+CUB dataset:
+https://www.vision.caltech.edu/datasets/cub_200_2011/
 
-Sparse final layer training: https://github.com/MadryLab/glm_saga
+Sparse final layer training:
+https://github.com/MadryLab/glm_saga
 
-Explanation bar plots adapted from: https://github.com/slundberg/shap
+CLIP:
+https://github.com/openai/CLIP
 
-CLIP: https://github.com/openai/CLIP
+LF-CBM:
+https://openreview.net/forum?id=FlCg47MNvBA
 
-## Cite this work
-T. Oikarinen, S. Das, L. Nguyen and T.-W. Weng, [*Label-free Concept Bottleneck Models*](https://openreview.net/pdf?id=FlCg47MNvBA), ICLR 2023.
+---
 
-```
+## Author
+
+Hao Yu  
+PhD Candidate — Medical Education  
+Maastricht University
+
+Research Interests:
+
+- Medical AI
+- Concept Bottleneck Models
+- Adaptive Learning
+- Cognitive Load Theory
+- Explainable AI
+- Medical Education
+
+---
+
+## Citation
+
+### Original LF-CBM
+
+```bibtex
 @inproceedings{oikarinenlabel,
   title={Label-free Concept Bottleneck Models},
   author={Oikarinen, Tuomas and Das, Subhro and Nguyen, Lam M and Weng, Tsui-Wei},
@@ -75,4 +366,6 @@ T. Oikarinen, S. Das, L. Nguyen and T.-W. Weng, [*Label-free Concept Bottleneck 
 }
 ```
 
+### This Medical Extension
 
+Citation information will be updated after publication.
